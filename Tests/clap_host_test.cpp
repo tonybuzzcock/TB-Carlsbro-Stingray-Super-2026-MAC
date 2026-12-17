@@ -142,12 +142,12 @@ int main (int argc, char** argv)
     using cbss::SuperAmp;
     std::printf ("\nParameters\n");
     const clap_plugin_params_t* pp = (const clap_plugin_params_t*) p->get_extension (p, CLAP_EXT_PARAMS);
-    check (pp && pp->count (p) == kNumParams && kNumParams == 23, "23 parameters");
+    check (pp && pp->count (p) == kNumParams && kNumParams == 24, "24 parameters");
     const char* order[kNumParams] = { "Ch 1 Volume", "Presence", "Ch 1 Treble", "Middle", "Ch 1 Bass",
                                       "Suzz Gain", "Suzz Sustain", "Reverb", "Tremolo Speed", "Tremolo Depth",
                                       "Ch 2 Volume", "Ch 2 Treble", "Ch 2 Bass", "Master Volume",
                                       "Ch 1 Input Normal/Bright", "Ch 1 On/Off", "Suzz On/Off", "Tre/Rev On/Off",
-                                      "Ch 2 Input Normal/Bright", "Ch 2 On/Off", "Speaker", "Input", "Output" };
+                                      "Ch 2 Input Normal/Bright", "Ch 2 On/Off", "Speaker", "Input", "Output", "Boost" };
     bool namesOk = true, defaultsOk = true;
     for (uint32_t i = 0; i < pp->count (p); ++i)
     {
@@ -181,6 +181,9 @@ int main (int argc, char** argv)
     check (! std::strcmp (txt, "On"), "Suzz switch reads On");
     pp->value_to_text (p, kOutput, 1.0, txt, sizeof (txt));
     check (! std::strcmp (txt, "+24.0 dB"), "Output reads in dB");
+    pp->value_to_text (p, kBoost, 0.5, txt, sizeof (txt));
+    check (! std::strcmp (txt, "+12.0 dB"), "Boost reads in dB, 0 to +24");
+    check (pp->text_to_value (p, kBoost, "+18", &tv) && std::fabs (tv - 0.75) < 1e-9, "text '+18' -> Boost 0.75");
     pp->value_to_text (p, kInput, 0.0, txt, sizeof (txt));
     check (! std::strcmp (txt, "-12.0 dB"), "Input reads -12 dB at minimum");
 

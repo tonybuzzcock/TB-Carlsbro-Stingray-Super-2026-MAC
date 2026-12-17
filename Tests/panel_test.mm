@@ -211,13 +211,13 @@ int main (int argc, char** argv)
     click (win, panel, NSMakePoint (70, 72), 2);
     check (std::fabs (val (p, pp, kCh1Volume) - kDefaults[kCh1Volume]) < 1e-6, "double-click resets a knob");
     {
-        const int knobs[16] = { kCh1Volume, kPresence, kCh1Treble, kMiddle, kCh1Bass, kSuzzGain, kSuzzSustain,
+        const int knobs[17] = { kCh1Volume, kPresence, kCh1Treble, kMiddle, kCh1Bass, kSuzzGain, kSuzzSustain,
                                 kReverb, kTremSpeed, kTremDepth,
-                                kCh2Volume, kCh2Treble, kCh2Bass, kMaster, kInput, kOutput };
-        const CGFloat kx[16] = { 70, 154, 238, 322, 406, 496, 580, 692, 776, 860, 972, 1056, 1140, 1300, 170, 250 };
-        const CGFloat ky[16] = { 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 276, 276 };
+                                kCh2Volume, kCh2Treble, kCh2Bass, kMaster, kBoost, kInput, kOutput };
+        const CGFloat kx[17] = { 70, 154, 238, 322, 406, 496, 580, 692, 776, 860, 972, 1056, 1140, 1300, 150, 230, 310 };
+        const CGFloat ky[17] = { 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 276, 276, 276 };
         bool all = true;
-        for (int k = 0; k < 16; ++k)
+        for (int k = 0; k < 17; ++k)
         {
             setParam (p, pp, knobs[k], 0.5);
             const double v0 = val (p, pp, knobs[k]);
@@ -227,7 +227,7 @@ int main (int argc, char** argv)
             if (! (val (p, pp, knobs[k]) < v0 - 0.05)) { all = false; std::printf ("  knob %d did not turn\n", knobs[k]); }
             setParam (p, pp, knobs[k], kDefaults[knobs[k]]);
         }
-        check (all, "all sixteen knobs turn");
+        check (all, "all seventeen knobs turn");
     }
     // Rockers: press the bottom half for off, the top half for on
     {
@@ -267,19 +267,19 @@ int main (int argc, char** argv)
     }
 
     const double a0 = val (p, pp, kOutput);
-    mouse (win, panel, NSEventTypeLeftMouseDown,    NSMakePoint (250, 276));
-    mouse (win, panel, NSEventTypeLeftMouseDragged, NSMakePoint (250, 256));
-    mouse (win, panel, NSEventTypeLeftMouseUp,      NSMakePoint (250, 256));
+    mouse (win, panel, NSEventTypeLeftMouseDown,    NSMakePoint (310, 276));
+    mouse (win, panel, NSEventTypeLeftMouseDragged, NSMakePoint (310, 256));
+    mouse (win, panel, NSEventTypeLeftMouseUp,      NSMakePoint (310, 256));
     check (val (p, pp, kOutput) > a0 + 0.05, "strip knobs turn");
     renderPNG (panel, dir + "/panel_readout.png");
     setParam (p, pp, kOutput, 0.5);
 
     std::printf ("\nPresets\n");
-    #define SLOT(k) NSMakePoint (372.0 + (k) * 31.0 + 13.5, 277.0)
+    #define SLOT(k) NSMakePoint (452.0 + (k) * 31.0 + 13.5, 277.0)
     setParam (p, pp, kCh1Bass, 0.15);
     setParam (p, pp, kSuzzOn, 1.0);
     pump (0.1);
-    click (win, panel, NSMakePoint (337, 277));   // SAVE
+    click (win, panel, NSMakePoint (417, 277));   // SAVE
     click (win, panel, SLOT (2));                  // slot 3
     FILE* pf = std::fopen (presetFile.c_str(), "r");
     check (pf != nullptr, "SAVE then a slot writes the preset file");

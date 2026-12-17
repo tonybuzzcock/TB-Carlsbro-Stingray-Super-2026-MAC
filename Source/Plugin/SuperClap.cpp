@@ -61,14 +61,14 @@ const char* const kLongNames[kNumParams] = {
     "Ch 2 Volume", "Ch 2 Treble", "Ch 2 Bass", "Master Volume",
     "Ch 1 Input Normal/Bright", "Ch 1 On/Off", "Suzz On/Off", "Tre/Rev On/Off",
     "Ch 2 Input Normal/Bright", "Ch 2 On/Off",
-    "Speaker", "Input", "Output"
+    "Speaker", "Input", "Output", "Boost"
 };
 const char* const kModules[kNumParams] = {
     "Channel 1", "Channel 1", "Channel 1", "Channel 1", "Channel 1", "Suzz", "Suzz",
     "Reverb/Tremolo", "Reverb/Tremolo", "Reverb/Tremolo",
     "Channel 2", "Channel 2", "Channel 2", "Amplifier",
     "Channel 1", "Channel 1", "Suzz", "Reverb/Tremolo", "Channel 2", "Channel 2",
-    "Plugin", "Plugin", "Plugin"
+    "Plugin", "Plugin", "Plugin", "Plugin"
 };
 
 bool isStepped (int i)
@@ -105,6 +105,7 @@ void formatValue (int i, float v, char* buf, size_t size, bool withUnit)
         case kBrightSw: std::snprintf (buf, size, "%s", isOn (v) ? "Bright" : "Normal"); break;
         case kDb12:     std::snprintf (buf, size, withUnit ? "%+.1f dB" : "%+.1f", (v * 2.0 - 1.0) * kInputRangeDb); break;
         case kDb24:     std::snprintf (buf, size, withUnit ? "%+.1f dB" : "%+.1f", (v * 2.0 - 1.0) * kOutputRangeDb); break;
+        case kBoostDb:  std::snprintf (buf, size, withUnit ? "%+.1f dB" : "%+.1f", v * kBoostRangeDb); break;
         default:        if (size) buf[0] = 0; break;
     }
 }
@@ -280,6 +281,7 @@ private:
                 case kSpeaker:    a.setSpeaker (on); break;
                 case kInput:      a.setInputGainDb ((v * 2.0 - 1.0) * kInputRangeDb); break;
                 case kOutput:     a.setOutputGainDb ((v * 2.0 - 1.0) * kOutputRangeDb); break;
+                case kBoost:      a.setBoostDb (v * kBoostRangeDb); break;
                 default: break;
             }
         }
@@ -522,6 +524,7 @@ private:
         else if (k == kTone)   v = (d / 5.0 + 1.0) * 0.5;
         else if (k == kTremHz) v = (d - 3.3) / 3.7;
         else if (k == kDb12)   v = (d / kInputRangeDb + 1.0) * 0.5;
+        else if (k == kBoostDb) v = d / kBoostRangeDb;
         else                   v = (d / kOutputRangeDb + 1.0) * 0.5;
         *out = v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v);
         return true;

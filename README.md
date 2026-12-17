@@ -17,7 +17,7 @@ value are in that repo's README.
 | Upper band | Channel 1: **Volume, Presence, Treble, Middle, Bass** — Suzz: **Gain, Sustain** — **Reverb**, Tremolo: **Speed, Depth** — Channel 2: **Volume, Treble, Bass** — **Master Volume** |
 |---|---|
 | Switch band | **Ch 1 Input** Normal/Bright, **Ch 1** on, **Suzz** footswitch, **Tre/Rev** footswitch, **Ch 2 Input** Normal/Bright, **Ch 2** on |
-| Plugin strip | **Speaker**, **Input** ±12 dB, **Output** ±24 dB, 8 nameable presets, readout |
+| Plugin strip | **Speaker**, **Boost** 0 to +24 dB (clean gain before the amp, for guitars recorded through a clean line input), **Input** ±12 dB, **Output** ±24 dB, 8 nameable presets, readout |
 
 ## Install
 
